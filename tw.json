@@ -1,0 +1,10 @@
+{
+  "resource": "rezervari",
+  "title": "destinatie",
+  "done": "platita",
+  "sample": {
+    "tip_masa": "mic-dejun",
+    "pret": 500,
+    "nopti": 3
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "rezervari": [
+    {
+      "id": 2,
+      "destinatie": "Hotel de Crillon",
+      "platita": false,
+      "tip_masa": "demipensiune",
+      "pret": 1800,
+      "nopti": 5,
+      "stele": "⭐⭐⭐⭐⭐"
+    },
+    {
+      "id": 3,
+      "destinatie": "Hilton Rome",
+      "platita": true,
+      "tip_masa": "all-inclusive",
+      "pret": 950,
+      "nopti": 3,
+      "stele": "⭐⭐⭐⭐"
+    },
+    {
+      "id": 4,
+      "destinatie": "The Ritz London",
+      "platita": false,
+      "tip_masa": "mic-dejun",
+      "pret": 2200,
+      "nopti": 6,
+      "stele": "⭐⭐⭐⭐⭐"
+    },
+    {
+      "id": 5,
+      "destinatie": "Hotel Plaza Athénée",
+      "platita": true,
+      "tip_masa": "demipensiune",
+      "pret": 1500,
+      "nopti": 4,
+      "stele": "⭐⭐⭐⭐⭐"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+
+/* Setări generale */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,35 +7,77 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-body {
-  margin: 0;
-  background: #f4f5f7;
+/* Culorile temei deschise */
+:root {
+  --bg-card: #ffffff;
+  --text-main: #1f2937;
+  --text-secondary: #475569;
+  --input-bg: #f9fafb;
+  --border-color: #d1d5db;
+  --list-bg: #ffffff;
+  --tabs-bg: #f1f5f9;
+  --search-border: #e2e8f0;
+  --muted: #94a3b8;
 }
 
+/* Culorile temei întunecate */
+html[data-theme="dark"] {
+  --bg-card: #1f2937;
+  --text-main: #f9fafb;
+  --text-secondary: #cbd5e1;
+  --input-bg: #374151;
+  --border-color: #4b5563;
+  --list-bg: #273449;
+  --tabs-bg: #374151;
+  --search-border: #4b5563;
+  --muted: #9ca3af;
+}
+
+/* Pagina principală */
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f4f5f7;
+  color: var(--text-main);
+}
+
+/* Containerul aplicației */
 .app-wrapper {
   min-height: 100vh;
-  background: linear-gradient(135deg, #2b91e3 0%, #a445b2 50%, #d4145a 100%);
+  background: linear-gradient(
+    135deg,
+    #2b91e3 0%,
+    #a445b2 50%,
+    #d4145a 100%
+  );
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 30px 20px 40px 20px;
+  padding: 30px 20px 40px;
   transition: background 0.3s ease;
 }
 
-/* Mod întunecat */
+/* Fundalul pentru tema întunecată */
 .app-wrapper.dark-theme {
-  background: linear-gradient(135deg, #111827 0%, #1f2937 50%, #0f172a 100%);
+  background: linear-gradient(
+    135deg,
+    #111827 0%,
+    #1f2937 50%,
+    #0f172a 100%
+  );
 }
 
+/* Bara de sus */
 .top-bar {
   margin-bottom: 15px;
 }
 
+/* Butonul pentru schimbarea temei */
 .theme-toggle-btn {
   background: rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.4);
-  color: #fff;
+  color: #ffffff;
   padding: 8px 20px;
   border-radius: 20px;
   font-size: 0.95rem;
@@ -42,12 +86,13 @@ body {
   transition: all 0.2s ease;
 }
 
+/* Efectul butonului la hover */
 .theme-toggle-btn:hover {
   background: rgba(255, 255, 255, 0.4);
   transform: scale(1.03);
 }
 
-
+/* Antetul aplicației */
 .app-header {
   text-align: center;
   color: #ffffff;
@@ -58,17 +103,20 @@ body {
   gap: 8px;
 }
 
+/* Titlul aplicației */
 .main-title {
   font-size: 2.3rem;
   font-weight: 800;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
+/* Subtitlul */
 .subtitle {
   font-size: 1rem;
   opacity: 0.95;
 }
 
+/* Statisticile din antet */
 .header-stats {
   display: flex;
   gap: 12px;
@@ -77,6 +125,7 @@ body {
   margin-top: 6px;
 }
 
+/* Indicatorii statistici */
 .counter-pill {
   background: rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(6px);
@@ -87,12 +136,13 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
+/* Indicatorul încasărilor */
 .pill-money {
   background: rgba(34, 197, 94, 0.28);
   border-color: rgba(34, 197, 94, 0.5);
 }
 
-
+/* Așezarea formularului și a listei */
 .main-layout {
   display: flex;
   gap: 25px;
@@ -102,24 +152,31 @@ body {
   justify-content: center;
 }
 
+/* Panourile albe */
 .card-panel {
-  background: #ffffff;
+  background: var(--bg-card);
+  color: var(--text-main);
   border-radius: 24px;
   padding: 26px 28px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
+/* Panoul formularului */
 .panel-form {
   flex: 1;
   max-width: 380px;
   width: 100%;
 }
 
+/* Panoul listei */
 .panel-list {
   flex: 1.6;
   width: 100%;
+  min-width: 0;
 }
 
+/* Titlurile panourilor */
 .panel-title {
   color: #d12771;
   font-size: 1.35rem;
@@ -129,13 +186,14 @@ body {
   gap: 10px;
 }
 
+/* Linia dintre secțiuni */
 .divider {
   border: none;
   border-top: 2px dashed #f5c2da;
-  margin: 14px 0 20px 0;
+  margin: 14px 0 20px;
 }
 
-
+/* Formularul rezervării */
 .booking-form {
   display: flex;
   flex-direction: column;
@@ -143,15 +201,16 @@ body {
   width: 100%;
 }
 
+/* Câmpurile formularului */
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
   width: 100%;
-  min-width: 0; 
+  min-width: 0;
 }
 
-
+/* Câmpurile de pe același rând */
 .form-row {
   display: flex;
   gap: 14px;
@@ -160,33 +219,57 @@ body {
 
 .form-row .form-group {
   flex: 1;
-  min-width: 0; 
+  min-width: 0;
 }
 
+/* Etichetele câmpurilor */
 .form-group label {
   font-weight: 700;
-  color: #1f2937;
+  color: var(--text-main);
   font-size: 0.9rem;
 }
 
+/* Câmpurile de introducere */
 .form-group input,
 .form-group select {
-  width: 100%; 
+  width: 100%;
   box-sizing: border-box;
   padding: 11px 14px;
-  border: 1.5px solid #d1d5db;
+  border: 1.5px solid var(--border-color);
   border-radius: 12px;
   font-size: 0.95rem;
   outline: none;
-  background: #f9fafb;
+  background: var(--input-bg);
+  color: var(--text-main);
+  transition: all 0.2s ease;
 }
 
+/* Câmpul selectat */
 .form-group input:focus,
 .form-group select:focus {
   border-color: #0284c7;
-  background: #ffffff;
+  background: var(--bg-card);
 }
 
+/* Bifarea plății */
+.plata-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+}
+
+.plata-checkbox input {
+  width: 17px;
+  height: 17px;
+  accent-color: #0284c7;
+  cursor: pointer;
+}
+
+.plata-checkbox label {
+  cursor: pointer;
+}
+
+/* Butonul de adăugare */
 .btn-submit {
   margin-top: 6px;
   background: #0284c7;
@@ -200,12 +283,13 @@ body {
   transition: background 0.2s, transform 0.1s;
 }
 
+/* Efectul butonului de adăugare */
 .btn-submit:hover {
   background: #0369a1;
   transform: translateY(-1px);
 }
 
-
+/* Bara de deasupra listei */
 .list-top-bar {
   display: flex;
   justify-content: space-between;
@@ -214,14 +298,16 @@ body {
   gap: 10px;
 }
 
+/* Butoanele de filtrare */
 .filter-tabs {
   display: flex;
-  background: #f1f5f9;
+  background: var(--tabs-bg);
   padding: 3px;
   border-radius: 10px;
   gap: 4px;
 }
 
+/* Fiecare filtru */
 .tab-btn {
   border: none;
   background: transparent;
@@ -230,16 +316,18 @@ body {
   font-weight: 600;
   font-size: 0.82rem;
   cursor: pointer;
-  color: #64748b;
+  color: var(--text-secondary);
   transition: all 0.2s;
 }
 
+/* Filtrul selectat */
 .tab-btn.active {
-  background: #ffffff;
-  color: #0f172a;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  background: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
+/* Căutarea rezervărilor */
 .search-box {
   margin-top: 12px;
 }
@@ -247,17 +335,20 @@ body {
 .search-box input {
   width: 100%;
   padding: 10px 14px;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid var(--search-border);
   border-radius: 10px;
   font-size: 0.9rem;
   outline: none;
+  background: var(--input-bg);
+  color: var(--text-main);
 }
 
+/* Câmpul de căutare selectat */
 .search-box input:focus {
   border-color: #0284c7;
 }
 
-/* Lista de Carduri */
+/* Lista rezervărilor */
 .rezervari-list {
   list-style: none;
   display: flex;
@@ -266,43 +357,52 @@ body {
   padding: 0;
 }
 
+/* Cardul fiecărei rezervări */
 .rezervare-item {
-  background: #ffffff;
+  background: var(--list-bg);
+  color: var(--text-main);
   border-radius: 16px;
   padding: 14px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border: 1.5px solid #e2e8f0;
+  gap: 12px;
+  border: 1.5px solid var(--border-color);
   transition: all 0.2s ease;
 }
 
+/* Rezervările neplătite */
 .rezervare-item.neplatita {
   border-left: 6px solid #0284c7;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 }
 
+/* Aspectul titlului rezervărilor plătite */
 .rezervare-item.platita .destinatie-titlu {
   text-decoration: line-through;
-  color: #64748b;
+  color: var(--muted);
 }
 
+/* Titlul și stelele hotelului */
 .destinatie-header {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .destinatie-titlu {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-main);
 }
 
+/* Stelele hotelului */
 .hotel-stele {
   font-size: 0.8rem;
 }
 
+/* Informațiile despre rezervare */
 .meta-info {
   display: flex;
   gap: 8px;
@@ -311,7 +411,7 @@ body {
   align-items: center;
 }
 
-/* Badges */
+/* Etichetele pentru tipul mesei */
 .badge {
   display: inline-block;
   padding: 4px 10px;
@@ -320,38 +420,45 @@ body {
   font-weight: 700;
 }
 
+/* Eticheta pentru mic dejun */
 .badge-mic-dejun {
   background: #fef08a;
   color: #854d0e;
 }
 
+/* Eticheta pentru demipensiune */
 .badge-demipensiune {
   background: #fbcfe8;
   color: #9d174d;
 }
 
+/* Eticheta pentru all inclusive */
 .badge-all-inclusive {
   background: #bae6fd;
   color: #0369a1;
 }
 
-.badge-pret, .badge-nopti {
+/* Etichetele pentru preț și nopți */
+.badge-pret,
+.badge-nopti {
   font-size: 0.78rem;
   font-weight: 600;
   padding: 4px 8px;
   border-radius: 6px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #475569;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
 }
 
-/* Acțiuni card */
+/* Butoanele de acțiune ale rezervărilor */
 .rezervare-actiuni {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
+/* Butonul pentru schimbarea statusului plății */
 .status-btn {
   padding: 7px 12px;
   border-radius: 8px;
@@ -366,16 +473,19 @@ body {
   transform: scale(1.04);
 }
 
+/* Butonul pentru rezervare plătită */
 .btn-platit {
   background: #dcfce7;
   color: #15803d;
 }
 
+/* Butonul pentru rezervare neplătită */
 .btn-asteptare {
   background: #e0f2fe;
   color: #0369a1;
 }
 
+/* Butonul de ștergere */
 .btn-delete {
   background: #fee2e2;
   border: none;
@@ -390,6 +500,7 @@ body {
   background: #fca5a5;
 }
 
+/* Mesajul când nu există rezervări */
 .empty-box {
   text-align: center;
   padding: 30px 15px;
@@ -402,29 +513,109 @@ body {
 }
 
 .empty-message {
-  color: #475569;
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
 .empty-hint {
-  color: #94a3b8;
+  color: var(--muted);
   display: block;
   margin-top: 4px;
 }
 
+/* Subsolul aplicației */
 .app-footer {
   margin-top: 35px;
   color: rgba(255, 255, 255, 0.85);
   font-size: 0.9rem;
+  text-align: center;
 }
 
+/* Conturul elementelor selectate cu tastatura */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
 
+/* Adaptarea pentru ecrane mai mici */
 @media (max-width: 800px) {
   .main-layout {
     flex-direction: column;
     align-items: stretch;
   }
+
   .panel-form {
     max-width: 100%;
   }
+
+  .panel-list {
+    width: 100%;
+  }
+}
+
+/* Adaptarea pentru telefoane */
+@media (max-width: 500px) {
+  .app-wrapper {
+    padding: 20px 12px 30px;
+  }
+
+  .main-title {
+    font-size: 1.8rem;
+  }
+
+  .card-panel {
+    padding: 20px 16px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .rezervare-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rezervare-actiuni {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 8px 5px;
+  }
+}
+
+/* Reduce animațiile dacă utilizatorul preferă mișcare redusă */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mesajul de încărcare */
+.info {
+  color: var(--muted);
+  padding: 12px 0;
+}
+
+/* Mesajul de eroare */
+.error {
+  color: var(--mare);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 8px;
+  padding: 10px 12px;
 }

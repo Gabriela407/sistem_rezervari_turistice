@@ -1,4 +1,3 @@
-
 const ETICHETE_MASA = {
   "mic-dejun": "☕ Mic dejun",
   demipensiune: "🍽️ Demipensiune",
@@ -8,7 +7,8 @@ const ETICHETE_MASA = {
 export default function RezervariCard({
   rezervare,
   onTogglePlata,
-  onSterge
+  onSterge,
+  esteInCurs
 }) {
   const estePlatita = Boolean(rezervare.platita);
 
@@ -17,10 +17,15 @@ export default function RezervariCard({
       className={`rezervare-item ${
         estePlatita ? "platita" : "neplatita"
       }`}
+      data-testid="item"
+      data-id={rezervare.id}
     >
       <div className="rezervare-detalii">
         <div className="destinatie-header">
-          <h3 className="destinatie-titlu">
+          <h3
+            className="destinatie-titlu"
+            data-testid="item-title"
+          >
             {rezervare.destinatie}
           </h3>
 
@@ -31,7 +36,8 @@ export default function RezervariCard({
 
         <div className="meta-info">
           <span className={`badge badge-${rezervare.tip_masa}`}>
-            {ETICHETE_MASA[rezervare.tip_masa] || rezervare.tip_masa}
+            {ETICHETE_MASA[rezervare.tip_masa] ||
+              rezervare.tip_masa}
           </span>
 
           <span className="badge-pret">
@@ -52,6 +58,8 @@ export default function RezervariCard({
           }`}
           onClick={() => onTogglePlata(rezervare.id)}
           title="Schimbă starea plății"
+          data-testid="item-toggle"
+          disabled={esteInCurs}
         >
           {estePlatita ? "✅ Plătită" : "⏳ Neplătită"}
         </button>
@@ -62,6 +70,8 @@ export default function RezervariCard({
           onClick={() => onSterge(rezervare.id)}
           title="Șterge rezervarea"
           aria-label={`Șterge rezervarea ${rezervare.destinatie}`}
+          data-testid="item-delete"
+          disabled={esteInCurs}
         >
           🗑️
         </button>

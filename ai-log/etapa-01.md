@@ -1,85 +1,156 @@
-# Etapa 1
 
-## Instrumente utilizate
-- Gemini
+# Jurnal AI – Etapa 1
+## Mockup HTML și CSS
 
-### 1. Adaptarea temei de proiect și structura semantică HTML
-- **Întrebare:** Cum să organizez elementele semantice HTML (header, main, două panouri și subsol) și să definesc câmpurile specifice pentru o aplicație de rezervări turistice.
-- **Răspuns primit:** O structură cu `<header>`, `<main class="container">`, două elemente `<section class="panel">` pentru formularul de adăugare și listă, plus câmpurile de date pe card (`destinatie`, `tip_masa`, `platita`).
-- **Modificări / Ajustări:** Am adaptat denumirile claselor CSS pentru etichetele de turism și am asigurat împărțirea ecranului pe desktop în 1fr 2fr, care trece pe o singură coloană pe ecrane înguste.
+### Instrumente utilizate
+- ChatGPT – pentru ajutor la structurarea paginii HTML și realizarea stilurilor CSS.
 
-### 2. Stilizarea cu variabile CSS și reguli responsive
-- **Întrebare:** Cum se scrie un fișier CSS modern folosind variabile în `:root` și interogări media pentru ecrane sub 700 px fără a duplica declarațiile de culori.
-- **Răspuns primit:** Un set de stiluri în `style.css` cu variabile, contur accesibil `:focus-visible` pentru navigarea cu tasta Tab și regula `@media (max-width: 700px)`.
-- **Modificări / Ajustări:** Am păstrat schema vizuală cu degrade și am aplicat stilul cerut pentru elementele finalizate (`.done` / `.platita` cu text tăiat și culoare estompată).
+### Solicitări importante
 
-## Ce am învățat / ce nu a funcționat
-- Am învățat cum se configurează conturul vizibil de focalizare (`:focus-visible`) pentru navigarea accesibilă din tastatură.
-- Am constatat că regulile `@media` trebuie plasate la finalul fișierului CSS pentru a suprascrie corect proprietățile desktop de Grid.
-- Am înțeles avantajul folosirii elementelor semantice (`<header>`, `<main>`, `<section>`) în locul div-urilor generice.
+**1. Realizarea structurii HTML**
+- Am solicitat ajutor pentru crearea unei pagini web pentru gestionarea rezervărilor turistice.
+- Am primit o structură HTML cu antet, formular de rezervare și listă de rezervări.
+- Am adaptat structura pentru tema proiectului meu.
 
-# Etapa 2
+**2. Realizarea designului CSS**
+- Am solicitat ajutor pentru stilizarea paginii folosind CSS.
+- Am primit sugestii pentru culori, carduri, butoane, margini și spațiere.
+- Am personalizat designul folosind un fundal în gradient și carduri pentru rezervări.
 
-## Instrumente utilizate
-- Gemini 
+**3. Adaptarea interfeței**
+- Am solicitat ajutor pentru organizarea elementelor astfel încât pagina să fie ușor de utilizat.
+- Am utilizat Flexbox și media queries pentru adaptarea interfeței la ecrane mai mici.
 
-### 1. Operații imutabile pe liste de obiecte
-- **Întrebare:** Cum se implementează funcțiile `numaraNeplatite`, `cautaDupaDestinatie`, `comutaPlatita` și `stergeRezervare` fără a modifica array-ul inițial.
-- **Răspuns primit:** Funcții pure care folosesc metodele `map()`, `filter()`, `find()` și operatorul spread `[...lista, nou]`.
-- **Modificări / Ajustări:** Am menținut denumirile specifice temei de rezervări turistice și am evitat metodele distructive precum `push()` pentru a asigura compatibilitatea viitoare cu React.
+### Ce am învățat / Ce nu a funcționat
 
-### 2. Generarea id-urilor unice și validarea
-- **Întrebare:** Cum se evită generarea de id-uri duplicate la adăugare după ce anumite elemente au fost șterse din listă.
-- **Răspuns primit:** O funcție ajutătoare `nextId()` bazată pe `reduce((max, r) => Math.max(max, r.id), 0) + 1` în loc de simpla lungime a listei (`length + 1`).
-- **Modificări / Ajustări:** Am introdus validări explicite care resping destinațiile goale (folosind `.trim()`) sau tipurile de masă nepermise, afișând avertismente clare în consolă.
-
-## Ce am învățat / ce nu a funcționat
-- Am învățat că metoda `push()` modifică direct referința array-ului, ceea ce împiedică React să detecteze schimbările de stare în etapele ulterioare.
-- Am înțeles utilitatea metodei `reduce()` pentru calcularea sigură a cheilor primare unice.
-- Am exersat gruparea mesajelor de test în consolă pe secțiuni clare pentru verificare ușoară.
-
-# Etapa 3
-
-## Instrumente utilizate
-- Gemini 
-
-### 1. Migrarea stilurilor și a fișierelor demonstrative Vite
-- **Întrebare:** Ce fișiere trebuie eliminate după crearea proiectului React cu Vite și cum se transferă stilurile din mockup.
-- **Răspuns primit:** Ștergerea fișierelor demonstrative (`assets/`, `index.css`), mutarea fișierelor din etapele 1 și 2 în folderul `mockup/` și importul fișierului `App.css` în `main.jsx`.
-- **Modificări / Ajustări:** Am păstrat structura cu o singură coloană conform indicațiilor din ghid și am afișat temporar lista ca text brut prin `<pre>{JSON.stringify(rezervari, null, 2)}</pre>`.
-
-### 2. Calcularea dinamică a contorului în antet
-- **Întrebare:** Unde trebuie declarat array-ul de obiecte și cum se calculează numărul de rezervări plătite și neplătite direct în JSX.
-- **Răspuns primit:** Declararea array-ului deasupra funcției componentei `App` și calculul prin `.filter()` la fiecare randare.
-- **Modificări / Ajustări:** Am inserat expresia JSX dinamică direct în antet: `{rezervari.length} rezervări, dintre care {platite} plătite`.
-
-## Ce am învățat / ce nu a funcționat
-- Am întâmpinat o eroare de execuție (`ENOENT`) când am rulat `npm run dev` din rădăcina proiectului în loc să navighez mai întâi în subfolderul `frontend/`.
-- Am învățat că în JSX etichetele trebuie să fie mereu închise (`<input />`) și că atributul `class` devine obligatoriu `className`.
-- Am înțeles rolul comenzii `npm run build` pentru testarea corectitudinii compilării înainte de trimiterea pe GitHub.
-
-# Etapa 4
-
-## Instrumente utilizate
-- Gemini 
+Am învățat să organizez o pagină folosind elemente HTML
+și să personalizez aspectul acesteia cu CSS.
+Am înțeles utilizarea Flexbox și a regulilor media queries.
+Am învățat cum să creez o interfață atractivă și organizată.
 
 
-### 1. Împărțirea în componente și randarea condiționată
-- **Întrebare:** Cum se sparge lista de rezervări în două componente distincte situate în folderul `src/components/`.
-- **Răspuns primit:** Crearea fișierului `RezervariList.jsx` (care parcurge lista prin `.map()` și asociază atributul `key={rezervare.id}`) și a fișierului `RezervariCard.jsx` (care primește obiectul rezervare prin props).
-- **Modificări / Ajustări:** Am adăugat verificarea timpurie pentru cazul în care lista este goală, afișând mesajul explicit: `Nu există nicio rezervare.`
+# Jurnal AI – Etapa 2
+## Logica JavaScript pentru rezervări
 
-### 2. Rezolvarea erorii de import în Vite pe Windows
-- **Întrebare:** Cum se rezolvă eroarea `[plugin:vite:import-analysis] Failed to resolve import "./components/RezervareList.jsx"` apărută în `App.jsx`.
-- **Răspuns primit:** Identificarea diferenței de scriere între numele fișierului de pe disc (`RezervariList.jsx`) și textul căii din `import`, sincronizarea numelor și golirea memoriei cache a serverului Vite.
-- **Modificări / Ajustări:** Am aliniat denumirile din importuri exact cu cele ale fișierelor și am repornit serverul de dezvoltare folosind comanda `npm run dev -- --force`.
+### Instrumente utilizate
+- ChatGPT – pentru explicații și ajutor la implementarea logicii JavaScript.
 
-### 3. Încadrarea elementelor în panou și stilizarea
-- **Întrebare:** De ce câmpul de intrare pentru „Nopți” depășea chenarul alb din panoul formularului și cum se corectează.
-- **Răspuns primit:** Adăugarea proprietăților `width: 100%` și `min-width: 0` pe containerele copil din structura flexbox `.form-row`.
-- **Modificări / Ajustări:** Am integrat starea reactivă pentru comutarea plății și adăugarea de rezervări noi direct în interfață, păstrând aspectul vizual conform mockup-ului.
+### Solicitări importante
 
-## Ce am învățat / ce nu a funcționat
-- Am învățat că React impune atribuirea cheii unice `key` pe elementul returnat direct din `map()` pentru a evita avertismentele din consolă.
-- Am constatat că sistemul de fișiere de pe Windows este case-insensitive, ceea ce poate crea confuzii în rezoluția modulelor din Vite dacă denumirile nu sunt sincronizate cu exactitate.
-- Am înțeles fluxul unidirecțional al datelor transmise de la părinte către copii prin intermediul props-urilor.
+**1. Organizarea datelor**
+- Am solicitat ajutor pentru reprezentarea rezervărilor folosind array-uri și obiecte JavaScript.
+- Am primit exemple de obiecte care conțin destinația, prețul, numărul de nopți și starea plății.
+- Am adaptat proprietățile pentru proiectul turistic.
+
+**2. Gestionarea rezervărilor**
+- Am solicitat explicații despre adăugarea, afișarea, modificarea și ștergerea rezervărilor.
+- Am primit exemple de utilizare a metodelor map(), filter() și reduce().
+- Am adaptat funcțiile pentru gestionarea rezervărilor turistice.
+
+**3. Validarea datelor**
+- Am solicitat ajutor pentru verificarea datelor introduse în formular.
+- Am primit sugestii pentru verificarea destinației, prețului și numărului de nopți.
+- Am utilizat verificări pentru a evita introducerea unor valori invalide.
+
+### Ce am învățat / Ce nu a funcționat
+
+Am învățat să lucrez cu array-uri de obiecte în JavaScript.
+Am înțeles cum funcționează metodele map(), filter() și reduce().
+Am învățat să validez datele înainte de adăugarea unei rezervări.
+
+
+# Jurnal AI – Etapa 3
+## Inițializarea proiectului React cu Vite
+
+### Instrumente utilizate
+- ChatGPT – pentru explicații despre React și Vite.
+
+### Solicitări importante
+
+**1. Configurarea proiectului**
+- Am solicitat ajutor pentru organizarea unui proiect React folosind Vite.
+- Am primit explicații despre fișierele principale și structura proiectului.
+- Am utilizat structura cu folderul src, fișierul App.jsx și main.jsx.
+
+**2. Crearea componentei principale**
+- Am solicitat ajutor pentru organizarea aplicației în React.
+- Am primit explicații despre componente și JSX.
+- Am folosit App.jsx ca principală componentă a aplicației.
+
+**3. Configurarea fișierului de intrare**
+- Am solicitat explicații despre rolul fișierului main.jsx.
+- Am înțeles utilizarea createRoot() și randarea componentei App.
+- Am păstrat StrictMode pentru dezvoltare.
+
+### Ce am învățat / Ce nu a funcționat
+
+Am învățat cum se configurează un proiect React cu Vite.
+Am înțeles rolul componentelor JSX și al fișierului main.jsx.
+Am învățat diferența dintre o pagină HTML simplă și o aplicație React.
+
+
+# Jurnal AI – Etapa 4
+## Componente construite din date
+
+### Instrumente utilizate
+- ChatGPT – pentru organizarea componentelor React.
+
+### Solicitări importante
+
+**1. Crearea componentei RezervariCard**
+- Am solicitat ajutor pentru afișarea unei rezervări individuale.
+- Am primit un exemplu de componentă care primește date prin props.
+- Am adaptat componenta pentru afișarea destinației, stelelor hotelului, tipului de masă, prețului și numărului de nopți.
+
+**2. Crearea componentei RezervariList**
+- Am solicitat ajutor pentru afișarea unei liste de rezervări.
+- Am primit explicații despre metoda map() și utilizarea proprietății key.
+- Am implementat afișarea dinamică a rezervărilor folosind RezervariCard.
+
+**3. Organizarea componentelor**
+- Am solicitat ajutor pentru separarea codului în fișiere diferite.
+- Am primit explicații despre importul și exportul componentelor.
+- Am organizat componentele în folderul components.
+
+### Ce am învățat / Ce nu a funcționat
+
+Am învățat să creez componente React reutilizabile.
+Am înțeles transmiterea datelor prin props.
+Am învățat să afișez liste dinamice folosind map() și key.
+Am înțeles importul și exportul componentelor.
+
+
+# Jurnal AI – Etapa 5
+## State local și gestionarea evenimentelor
+
+### Instrumente utilizate
+- ChatGPT – pentru explicații despre useState, useEffect și evenimente React.
+
+### Solicitări importante
+
+**1. Gestionarea stării aplicației**
+- Am solicitat ajutor pentru utilizarea hook-ului useState().
+- Am primit explicații despre gestionarea rezervărilor și a valorilor din formular.
+- Am implementat stări pentru rezervări, destinație, preț, număr de nopți și tipul mesei.
+
+**2. Implementarea evenimentelor**
+- Am solicitat ajutor pentru gestionarea evenimentelor în React.
+- Am implementat adăugarea rezervărilor, schimbarea stării plății și ștergerea acestora.
+- Am utilizat onSubmit și onClick pentru interacțiunile utilizatorului.
+
+**3. Filtrarea și căutarea**
+- Am solicitat ajutor pentru filtrarea rezervărilor după starea plății și căutarea după destinație.
+- Am utilizat filter() pentru afișarea rezervărilor corespunzătoare criteriilor selectate.
+
+**4. Funcționalități suplimentare**
+- Am solicitat ajutor pentru calcularea numărului de rezervări plătite și a încasărilor.
+- Am implementat schimbarea între tema luminoasă și cea întunecată.
+- Am utilizat useEffect() pentru actualizarea atributului temei.
+
+### Ce am învățat / Ce nu a funcționat
+
+Am învățat să folosesc useState() pentru gestionarea datelor
+și a interacțiunilor din aplicație.
+Am înțeles utilizarea evenimentelor onClick și onSubmit.
+Am învățat să filtrez și să caut informații folosind filter().
+Am înțeles rolul useEffect() în gestionarea efectelor secundare.

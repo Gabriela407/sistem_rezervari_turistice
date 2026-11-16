@@ -1,0 +1,31 @@
+{
+  "rezervari": [
+    {
+      "id": 1,
+      "destinatie": "🗼 Ritz Paris",
+      "platita": true,
+      "tip_masa": "mic-dejun",
+      "pret": 1200,
+      "nopti": 4,
+      "stele": "⭐⭐⭐⭐⭐"
+    },
+    {
+      "id": 2,
+      "destinatie": "🏔️ Chalet Zermatt",
+      "platita": false,
+      "tip_masa": "demipensiune",
+      "pret": 850,
+      "nopti": 5,
+      "stele": "⭐⭐⭐⭐"
+    },
+    {
+      "id": 3,
+      "destinatie": "🏝️ Maldives Resort",
+      "platita": true,
+      "tip_masa": "all-inclusive",
+      "pret": 2400,
+      "nopti": 7,
+      "stele": "⭐⭐⭐⭐⭐"
+    }
+  ]
+}
