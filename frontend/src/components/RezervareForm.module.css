@@ -1,0 +1,25 @@
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  outline: none;
+  background: var(--input-bg);
+  color: var(--text-main);
+  resize: vertical;
+  min-height: 68px;
+  transition: all 0.2s ease;
+}
+
+.textarea:focus {
+  border-color: #0284c7;
+  background: var(--bg-card);
+}
+
+.eroareValidare {
+  color: #dc2626;
+  font-size: 0.85rem;
+  font-weight: 600;
+}

@@ -1,527 +1,173 @@
-
-import { useState, useEffect } from "react";
-import RezervariList from "../components/rezervariList.jsx";
-
+import { useEffect, useState } from "react";
 import {
   fetchRezervari,
   createRezervare,
   updateRezervare,
-  deleteRezervare
+  deleteRezervare,
 } from "../api.js";
-
-import "../App.css";
+import { FILTRE_STATUS } from "../constants.js";
+import RezervareForm from "../components/RezervareForm.jsx";
+import RezervariList from "../components/rezervariList.jsx";
+import styles from "./RezervariPage.module.css";
 
 export default function RezervariPage() {
-  // Rezervările încărcate de la API
   const [rezervari, setRezervari] = useState([]);
-
-  // Stări pentru încărcare și erori
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [formError, setFormError] = useState("");
-
-  // Stări pentru operațiile în curs
+  const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [actiuniInCurs, setActiuniInCurs] = useState([]);
 
-  // Stări pentru filtrare și temă
-  const [filtruText, setFiltruText] = useState("");
-  const [filtruStare, setFiltruStare] = useState("toate");
-  const [temaIntunecata, setTemaIntunecata] = useState(false);
+  const [textCautare, setTextCautare] = useState("");
+  const [filtru, setFiltru] = useState("toate");
 
-  // Stările formularului
-  const [destinatie, setDestinatie] = useState("");
-  const [tipMasa, setTipMasa] = useState("mic-dejun");
-  const [pret, setPret] = useState("");
-  const [nopti, setNopti] = useState("3");
-  const [estePlatitaLaAdaugare, setEstePlatitaLaAdaugare] =
-    useState(false);
-
-  // Încărcarea rezervărilor de la API
-  useEffect(() => {
-    let ignore = false;
-
-    async function load() {
-      try {
-        const data = await fetchRezervari();
-
-        if (!ignore) {
-          setRezervari(data);
-          setError(null);
-        }
-      } catch (err) {
-        if (!ignore) {
-          setError(err.message);
-        }
-      } finally {
-        if (!ignore) {
-          setLoading(false);
-        }
-      }
+  async function incarcaRezervari() {
+    try {
+      setLoading(true);
+      setError("");
+      const data = await fetchRezervari();
+      setRezervari(Array.isArray(data) ? data : []);
+    } catch (err) {
+      setError(err.message || "Nu s-au putut încărca rezervările.");
+    } finally {
+      setLoading(false);
     }
+  }
 
-    load();
-
-    return () => {
-      ignore = true;
-    };
+  useEffect(() => {
+    incarcaRezervari();
   }, []);
 
-  // Schimbarea temei aplicației
-  useEffect(() => {
-    document.documentElement.dataset.theme = temaIntunecata
-      ? "dark"
-      : "light";
-  }, [temaIntunecata]);
-
-  // Calcularea rezervărilor plătite
-  const platite = rezervari.filter(
-    (rezervare) => rezervare.platita
-  ).length;
-
-  // Calcularea încasărilor totale
-  const venitTotal = rezervari
-    .filter((rezervare) => rezervare.platita)
-    .reduce(
-      (total, rezervare) =>
-        total + (Number(rezervare.pret) || 0),
-      0
-    );
-
-  // Adăugarea unei rezervări prin API
-  async function handleAdaugaRezervare(e) {
-    e.preventDefault();
-    setFormError("");
-
-    const nume = destinatie.trim();
-    const pretNumeric = Number(pret);
-    const noptiNumerice = Number(nopti);
-
-    // Validarea destinației
-    if (!nume) {
-      setFormError("Destinația este obligatorie.");
-      return;
-    }
-
-    if (nume.length > 100) {
-      setFormError(
-        "Destinația poate avea maximum 100 de caractere."
-      );
-      return;
-    }
-
-    // Validarea prețului
-    if (
-      pret === "" ||
-      !Number.isFinite(pretNumeric) ||
-      pretNumeric <= 0
-    ) {
-      setFormError("Introdu un preț valid, mai mare decât 0.");
-      return;
-    }
-
-    // Validarea numărului de nopți
-    if (
-      !Number.isInteger(noptiNumerice) ||
-      noptiNumerice < 1
-    ) {
-      setFormError(
-        "Numărul de nopți trebuie să fie un număr întreg pozitiv."
-      );
-      return;
-    }
-
-    // Validarea tipului de masă
-    const tipuriMasaValide = [
-      "mic-dejun",
-      "demipensiune",
-      "all-inclusive"
-    ];
-
-    if (!tipuriMasaValide.includes(tipMasa)) {
-      setFormError("Selectează un tip de masă valid.");
-      return;
-    }
-
-    const nouaRezervare = {
-      destinatie: nume,
-      platita: estePlatitaLaAdaugare,
-      tip_masa: tipMasa,
-      pret: pretNumeric,
-      nopti: noptiNumerice,
-      stele: "⭐⭐⭐⭐"
-    };
-
+  async function adaugaRezervare(rezervareNoua) {
     try {
       setSaving(true);
-
-      // Salvăm rezervarea în baza de date
-      const rezervareSalvata =
-        await createRezervare(nouaRezervare);
-
-      // Adăugăm rezervarea returnată de server
-      setRezervari((prev) => [
-        ...prev,
-        rezervareSalvata
-      ]);
-
-      // Golim formularul după salvarea cu succes
-      setDestinatie("");
-      setTipMasa("mic-dejun");
-      setPret("");
-      setNopti("3");
-      setEstePlatitaLaAdaugare(false);
-      setFormError("");
-      setError(null);
+      setError("");
+      const data = await createRezervare(rezervareNoua);
+      setRezervari((prev) => [...prev, data]);
+      return true;
     } catch (err) {
-      setFormError(
-        `Rezervarea nu a putut fi salvată: ${err.message}`
-      );
+      setError(err.message || "Eroare la adăugarea rezervării.");
+      return false;
     } finally {
       setSaving(false);
     }
   }
 
-  // Schimbarea statusului plății prin API
-  async function handleTogglePlata(id) {
-    const rezervare = rezervari.find(
-      (item) => item.id === id
-    );
-
+  async function schimbaPlata(id) {
+    const rezervare = rezervari.find((item) => item.id === id);
     if (!rezervare) return;
 
-    setActiuniInCurs((prev) => [...prev, id]);
-
     try {
-      const rezervareActualizata = await updateRezervare(
-        id,
-        { platita: !rezervare.platita }
-      );
+      setActiuniInCurs((prev) => [...prev, id]);
+      setError("");
+      const modificata = await updateRezervare(id, {
+        platita: !rezervare.platita,
+      });
 
       setRezervari((prev) =>
-        prev.map((item) =>
-          item.id === id ? rezervareActualizata : item
-        )
+        prev.map((item) => (item.id === id ? modificata : item))
       );
-
-      setError(null);
     } catch (err) {
-      setError(
-        `Statusul plății nu a putut fi modificat: ${err.message}`
-      );
+      setError(err.message || "Eroare la actualizarea plății.");
     } finally {
-      setActiuniInCurs((prev) =>
-        prev.filter((itemId) => itemId !== id)
-      );
+      setActiuniInCurs((prev) => prev.filter((item) => item !== id));
     }
   }
 
-  // Ștergerea unei rezervări prin API
-  async function handleSterge(id) {
-    setActiuniInCurs((prev) => [...prev, id]);
+  async function stergeRezervare(id) {
+    if (!window.confirm("Sigur dorești să ștergi rezervarea?")) {
+      return;
+    }
 
     try {
+      setActiuniInCurs((prev) => [...prev, id]);
+      setError("");
       await deleteRezervare(id);
-
-      setRezervari((prev) =>
-        prev.filter((rezervare) => rezervare.id !== id)
-      );
-
-      setError(null);
+      setRezervari((prev) => prev.filter((item) => item.id !== id));
     } catch (err) {
-      setError(
-        `Rezervarea nu a putut fi ștearsă: ${err.message}`
-      );
+      setError(err.message || "Eroare la ștergerea rezervării.");
     } finally {
-      setActiuniInCurs((prev) =>
-        prev.filter((itemId) => itemId !== id)
-      );
+      setActiuniInCurs((prev) => prev.filter((item) => item !== id));
     }
   }
 
-  // Căutarea și filtrarea rezervărilor
-  const rezervariFiltrate = rezervari.filter((rezervare) => {
-    const potrivire = rezervare.destinatie
+  const rezervariFiltrate = rezervari.filter((r) => {
+    const cautare = r.destinatie
       .toLowerCase()
-      .includes(filtruText.trim().toLowerCase());
+      .includes(textCautare.toLowerCase());
 
-    if (filtruStare === "platite") {
-      return potrivire && rezervare.platita;
-    }
+    const status =
+      filtru === "toate" ||
+      (filtru === "platite" && r.platita) ||
+      (filtru === "neplatite" && !r.platita);
 
-    if (filtruStare === "neplatite") {
-      return potrivire && !rezervare.platita;
-    }
-
-    return potrivire;
+    return cautare && status;
   });
 
+  const numarPlatite = rezervari.filter((r) => r.platita).length;
+  const totalIncasari = rezervari
+    .filter((r) => r.platita)
+    .reduce((total, r) => total + Number(r.pret), 0);
+
   return (
-    <div
-      className={`app-wrapper ${
-        temaIntunecata ? "dark-theme" : ""
-      }`}
-    >
-      {/* Buton pentru schimbarea temei */}
-      <div className="top-bar">
-        <button
-          type="button"
-          className="theme-toggle-btn"
-          onClick={() =>
-            setTemaIntunecata((prev) => !prev)
-          }
-          aria-pressed={temaIntunecata}
-        >
-          {temaIntunecata
-            ? "☀️ Mod luminos"
-            : "🌙 Mod întunecat"}
-        </button>
+    <div className={styles.pageContainer}>
+      <div className={`header-stats ${styles.statsRow}`}>
+        <span className="counter-pill">Rezervări: {rezervari.length}</span>
+        <span className="counter-pill">Plătite: {numarPlatite}</span>
+        <span className="counter-pill pill-money">
+          Încasări: {totalIncasari} €
+        </span>
       </div>
 
-      {/* Antetul aplicației */}
-      <header className="app-header">
-        <h1 className="main-title">
-          ✈️ Rezervări Turistice
-        </h1>
+      <div className="main-layout">
+        <RezervareForm onAdauga={adaugaRezervare} saving={saving} />
 
-        <p className="subtitle">
-          🌍 Gestionează pachetele turistice ale clienților.
-        </p>
-
-        <div className="header-stats">
-          <span className="counter-pill">
-            🛎️ {rezervari.length} rezervări ({platite} plătite)
-          </span>
-
-          <span className="counter-pill pill-money">
-            💵 Încasări: {venitTotal.toLocaleString("ro-RO")} EUR
-          </span>
-        </div>
-      </header>
-
-      <main className="main-layout">
-        {/* Formular pentru o rezervare nouă */}
-        <section className="card-panel panel-form">
-          <h2 className="panel-title">
-            📍 Rezervare nouă
-          </h2>
-
-          <hr className="divider" />
-
-          <form
-            className="booking-form"
-            onSubmit={handleAdaugaRezervare}
-            noValidate
-            data-testid="form"
-          >
-            <div className="form-group">
-              <label htmlFor="destinatie">
-                Destinație / Hotel
-              </label>
-
-              <input
-                id="destinatie"
-                data-testid="form-title"
-                type="text"
-                placeholder="Ex: Ritz Paris"
-                value={destinatie}
-                onChange={(e) =>
-                  setDestinatie(e.target.value)
-                }
-                maxLength={100}
-                required
-              />
-
-              <small className="field-hint">
-                {destinatie.length}/100 caractere
-              </small>
-            </div>
-
-            <div className="form-row">
-              <div className="form-group">
-                <label htmlFor="pret">Preț (EUR)</label>
-
-                <input
-                  id="pret"
-                  data-testid="form-pret"
-                  type="number"
-                  min="0.01"
-                  step="0.01"
-                  placeholder="500"
-                  value={pret}
-                  onChange={(e) => setPret(e.target.value)}
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="nopti">Nopți</label>
-
-                <input
-                  id="nopti"
-                  data-testid="form-nopti"
-                  type="number"
-                  min="1"
-                  step="1"
-                  value={nopti}
-                  onChange={(e) => setNopti(e.target.value)}
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="tip_masa">Pachet masă</label>
-
-              <select
-                id="tip_masa"
-                data-testid="form-tip_masa"
-                value={tipMasa}
-                onChange={(e) => setTipMasa(e.target.value)}
-              >
-                <option value="mic-dejun">☕ Mic dejun</option>
-                <option value="demipensiune">🍽️ Demipensiune</option>
-                <option value="all-inclusive">🍹 All Inclusive</option>
-              </select>
-            </div>
-
-            <div className="form-group plata-checkbox">
-              <input
-                id="estePlatita"
-                data-testid="form-platita"
-                type="checkbox"
-                checked={estePlatitaLaAdaugare}
-                onChange={(e) =>
-                  setEstePlatitaLaAdaugare(e.target.checked)
-                }
-              />
-
-              <label htmlFor="estePlatita">
-                Marchează ca deja plătită
-              </label>
-            </div>
-
-            {/* Mesaj de validare sau eroare API */}
-            {formError && (
-              <p className="error" data-testid="form-error">
-                {formError}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              className="btn-submit"
-              data-testid="form-submit"
-              disabled={saving}
-            >
-              {saving
-                ? "⏳ Se salvează..."
-                : "➕ Înregistrează pachetul"}
-            </button>
-          </form>
-        </section>
-
-        {/* Lista rezervărilor */}
         <section className="card-panel panel-list">
           <div className="list-top-bar">
-            <h2 className="panel-title">
-              🧳 Pachete curente
-            </h2>
+            <h2 className="panel-title">🏨 Rezervările mele</h2>
 
             <div className="filter-tabs">
-              <button
-                type="button"
-                className={
-                  filtruStare === "toate"
-                    ? "tab-btn active"
-                    : "tab-btn"
-                }
-                onClick={() => setFiltruStare("toate")}
-              >
-                Toate
-              </button>
-
-              <button
-                type="button"
-                className={
-                  filtruStare === "platite"
-                    ? "tab-btn active"
-                    : "tab-btn"
-                }
-                onClick={() => setFiltruStare("platite")}
-              >
-                Plătite
-              </button>
-
-              <button
-                type="button"
-                className={
-                  filtruStare === "neplatite"
-                    ? "tab-btn active"
-                    : "tab-btn"
-                }
-                onClick={() => setFiltruStare("neplatite")}
-              >
-                Neplătite
-              </button>
+              {FILTRE_STATUS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className={`tab-btn ${filtru === f.id ? "active" : ""}`}
+                  onClick={() => setFiltru(f.id)}
+                >
+                  {f.label}
+                </button>
+              ))}
             </div>
           </div>
 
           <div className="search-box">
             <input
-              type="search"
-              placeholder="🔍 Caută după destinație..."
-              aria-label="Caută după destinație"
-              value={filtruText}
-              onChange={(e) => setFiltruText(e.target.value)}
+              type="text"
+              placeholder="🔍 Caută o destinație..."
+              value={textCautare}
+              onChange={(e) => setTextCautare(e.target.value)}
             />
           </div>
 
           <hr className="divider" />
 
-          {loading && (
-            <p className="info" data-testid="loading">
+          {loading ? (
+            <p data-testid="loading" className="info">
               Se încarcă rezervările...
             </p>
-          )}
-
-          {error && (
-            <p
-              className="error"
-              role="alert"
-              data-testid="error"
-            >
+          ) : error ? (
+            <p data-testid="error" className="error">
               {error}
-              {loading === false && rezervari.length === 0
-                ? " Verifică dacă serverul API este pornit."
-                : ""}
             </p>
-          )}
-
-          {!loading && !error && (
+          ) : (
             <RezervariList
               rezervari={rezervariFiltrate}
-              onTogglePlata={handleTogglePlata}
-              onSterge={handleSterge}
-              actiuniInCurs={actiuniInCurs}
-            />
-          )}
-
-          {!loading && error && rezervari.length > 0 && (
-            <RezervariList
-              rezervari={rezervariFiltrate}
-              onTogglePlata={handleTogglePlata}
-              onSterge={handleSterge}
+              onTogglePlata={schimbaPlata}
+              onSterge={stergeRezervare}
               actiuniInCurs={actiuniInCurs}
             />
           )}
         </section>
-      </main>
-
-      {/* Subsolul aplicației */}
-      <footer className="app-footer">
-        Sistem rezervări turistice - 2026
-      </footer>
+      </div>
     </div>
   );
 }
