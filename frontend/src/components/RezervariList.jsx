@@ -1,21 +1,23 @@
+
 import RezervariCard from "./RezervariCard.jsx";
+import styles from "./rezervariList.module.css";
 
 export default function RezervariList({
   rezervari,
   onTogglePlata,
   onSterge,
-  actiuniInCurs = []
+  actiuniInCurs = [],
 }) {
   if (!rezervari || rezervari.length === 0) {
     return (
-      <div className="empty-box" data-testid="empty">
-        <span className="empty-icon">🧳</span>
+      <div className={styles.emptyBox} data-testid="empty">
+        <span className={styles.emptyIcon}>🧳</span>
 
-        <p className="empty-message">
+        <p className={styles.emptyMessage}>
           Nu există nicio rezervare pentru criteriile selectate.
         </p>
 
-        <span className="empty-hint">
+        <span className={styles.emptyHint}>
           Adaugă o rezervare nouă sau modifică filtrele.
         </span>
       </div>
@@ -23,7 +25,7 @@ export default function RezervariList({
   }
 
   return (
-    <ul className="rezervari-list">
+    <ul className={styles.list}>
       {rezervari.map((rezervare) => (
         <RezervariCard
           key={rezervare.id}

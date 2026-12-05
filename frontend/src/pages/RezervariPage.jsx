@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
   fetchRezervari,
@@ -20,21 +21,29 @@ export default function RezervariPage() {
   const [textCautare, setTextCautare] = useState("");
   const [filtru, setFiltru] = useState("toate");
 
-  async function incarcaRezervari() {
-    try {
-      setLoading(true);
-      setError("");
-      const data = await fetchRezervari();
-      setRezervari(Array.isArray(data) ? data : []);
-    } catch (err) {
-      setError(err.message || "Nu s-au putut încărca rezervările.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
-    incarcaRezervari();
+    let ignore = false;
+
+    fetchRezervari()
+      .then((data) => {
+        if (!ignore) {
+          setRezervari(Array.isArray(data) ? data : []);
+        }
+      })
+      .catch((err) => {
+        if (!ignore) {
+          setError(err.message || "Nu s-au putut încărca rezervările.");
+        }
+      })
+      .finally(() => {
+        if (!ignore) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   async function adaugaRezervare(rezervareNoua) {
@@ -59,6 +68,7 @@ export default function RezervariPage() {
     try {
       setActiuniInCurs((prev) => [...prev, id]);
       setError("");
+
       const modificata = await updateRezervare(id, {
         platita: !rezervare.platita,
       });
@@ -81,6 +91,7 @@ export default function RezervariPage() {
     try {
       setActiuniInCurs((prev) => [...prev, id]);
       setError("");
+
       await deleteRezervare(id);
       setRezervari((prev) => prev.filter((item) => item.id !== id));
     } catch (err) {
@@ -104,6 +115,7 @@ export default function RezervariPage() {
   });
 
   const numarPlatite = rezervari.filter((r) => r.platita).length;
+
   const totalIncasari = rezervari
     .filter((r) => r.platita)
     .reduce((total, r) => total + Number(r.pret), 0);
@@ -111,16 +123,20 @@ export default function RezervariPage() {
   return (
     <div className={styles.pageContainer}>
       <div className={`header-stats ${styles.statsRow}`}>
-        <span className="counter-pill">Rezervări: {rezervari.length}</span>
-        <span className="counter-pill">Plătite: {numarPlatite}</span>
+        <span className="counter-pill">
+          Rezervări: {rezervari.length}
+        </span>
+
+        <span className="counter-pill">
+          Plătite: {numarPlatite}
+        </span>
+
         <span className="counter-pill pill-money">
           Încasări: {totalIncasari} €
         </span>
       </div>
 
-      <div className="main-layout">
-        <RezervareForm onAdauga={adaugaRezervare} saving={saving} />
-
+      <div className={styles.contentLayout}>
         <section className="card-panel panel-list">
           <div className="list-top-bar">
             <h2 className="panel-title">🏨 Rezervările mele</h2>
@@ -167,6 +183,11 @@ export default function RezervariPage() {
             />
           )}
         </section>
+
+        <RezervareForm
+          onAdauga={adaugaRezervare}
+          saving={saving}
+        />
       </div>
     </div>
   );

@@ -1,31 +1,90 @@
 {
   "rezervari": [
     {
-      "id": 1,
-      "destinatie": "🗼 Ritz Paris",
-      "platita": true,
-      "tip_masa": "mic-dejun",
-      "pret": 1200,
-      "nopti": 4,
-      "stele": "⭐⭐⭐⭐⭐"
-    },
-    {
       "id": 2,
-      "destinatie": "🏔️ Chalet Zermatt",
+      "destinatie": "Hotel de Crillon",
       "platita": false,
       "tip_masa": "demipensiune",
-      "pret": 850,
+      "pret": 1800,
       "nopti": 5,
-      "stele": "⭐⭐⭐⭐"
+      "stele": "⭐⭐⭐⭐⭐",
+      "data_plecare": "2027-02-03",
+      "data_intoarcere": "2027-02-08"
     },
     {
       "id": 3,
-      "destinatie": "🏝️ Maldives Resort",
+      "destinatie": "Hilton Rome",
       "platita": true,
       "tip_masa": "all-inclusive",
-      "pret": 2400,
-      "nopti": 7,
-      "stele": "⭐⭐⭐⭐⭐"
+      "pret": 950,
+      "nopti": 3,
+      "stele": "⭐⭐⭐⭐",
+      "data_plecare": "2026-12-13",
+      "data_intoarcere": "2026-12-16"
+    },
+    {
+      "id": 4,
+      "destinatie": "The Ritz London",
+      "platita": true,
+      "tip_masa": "mic-dejun",
+      "pret": 2200,
+      "nopti": 6,
+      "stele": "⭐⭐⭐⭐⭐",
+      "data_plecare": "2027-02-21",
+      "data_intoarcere": "2027-02-27"
+    },
+    {
+      "id": 5,
+      "destinatie": "Hotel Plaza Athénée",
+      "platita": true,
+      "tip_masa": "demipensiune",
+      "pret": 1500,
+      "nopti": 4,
+      "stele": "⭐⭐⭐⭐⭐",
+      "data_plecare": "2027-01-18",
+      "data_intoarcere": "2027-01-22"
+    },
+    {
+      "nopti": 0,
+      "platita": "da",
+      "destinatie": "",
+      "pret": -10,
+      "tip_masa": "invalid",
+      "id": 6
+    },
+    {
+      "nopti": 0,
+      "platita": "da",
+      "destinatie": "",
+      "pret": -10,
+      "tip_masa": "invalid",
+      "id": 7
+    }
+  ],
+  "wishlist": [
+    {
+      "destinatie": "Hotel de Crillon",
+      "oras": "Paris, Franța",
+      "descriere": "Adăugată din rezervările mele.",
+      "id": 1
+    },
+    {
+      "destinatie": "The Ritz London",
+      "oras": "Londra, Regatul Unit",
+      "descriere": "Adăugată din rezervările mele.",
+      "id": 2
+    },
+    {
+      "destinatie": "Hotel Plaza Athénée",
+      "oras": "Paris, Franța",
+      "descriere": "Adăugată din rezervările mele.",
+      "id": 3
+    },
+    {
+      "descriere": "Vreau sa vizitez acest loc.",
+      "destinatie": "Colosseum",
+      "oras": "Roma, Italia",
+      "id": 4
     }
   ]
 }

@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import {
@@ -17,48 +18,76 @@ export default function RezervareDetaliuPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    let ignore = false;
+
     async function incarcaDetaliu() {
       try {
-        setLoading(true);
-        setError("");
         const data = await fetchRezervare(id);
-        setRezervare(data);
+
+        if (!ignore) {
+          if (data) {
+            setRezervare(data);
+            setError("");
+          } else {
+            setRezervare(null);
+            setError("Rezervarea nu există.");
+          }
+        }
       } catch (err) {
-        setError(err.message || "Rezervarea nu a fost găsită.");
+        if (!ignore) {
+          setRezervare(null);
+          setError(err.message || "Rezervarea nu a fost găsită.");
+        }
       } finally {
-        setLoading(false);
+        if (!ignore) {
+          setLoading(false);
+        }
       }
     }
+
     incarcaDetaliu();
+
+    return () => {
+      ignore = true;
+    };
   }, [id]);
 
   async function handleTogglePlata() {
     if (!rezervare) return;
+
     try {
       const modificata = await updateRezervare(rezervare.id, {
         platita: !rezervare.platita,
       });
+
       setRezervare(modificata);
+      setError("");
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Nu s-a putut modifica plata.");
     }
   }
 
   async function handleSterge() {
     if (!rezervare) return;
-    if (!window.confirm("Sigur dorești să ștergi rezervarea?")) return;
+
+    if (!window.confirm("Sigur dorești să ștergi rezervarea?")) {
+      return;
+    }
+
     try {
       await deleteRezervare(rezervare.id);
       navigate("/rezervari");
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Nu s-a putut șterge rezervarea.");
     }
   }
 
   if (loading) {
     return (
       <div className={`card-panel ${styles.panel}`}>
-        <p className="info">Se încarcă detaliile rezervării...</p>
+        <p className="info" data-testid="loading">
+          Se încarcă detaliile rezervării...
+        </p>
       </div>
     );
   }
@@ -69,7 +98,10 @@ export default function RezervareDetaliuPage() {
         <Link to="/rezervari" className={styles.backLink}>
           ← Înapoi la rezervări
         </Link>
-        <p className="error">{error || "Rezervarea nu există."}</p>
+
+        <p className="error" data-testid="error" role="alert">
+          {error || "Rezervarea nu există."}
+        </p>
       </div>
     );
   }
@@ -77,14 +109,22 @@ export default function RezervareDetaliuPage() {
   const estePlatita = Boolean(rezervare.platita);
 
   return (
-    <div className={`card-panel ${styles.panel}`}>
+    <div
+      className={`card-panel ${styles.panel}`}
+      data-testid="detail"
+    >
       <Link to="/rezervari" className={styles.backLink}>
         ← Înapoi la rezervări
       </Link>
 
       <div className="destinatie-header">
-        <h2 className="panel-title">{rezervare.destinatie}</h2>
-        <span className="hotel-stele">{rezervare.stele || "⭐⭐⭐⭐"}</span>
+        <h2 className="panel-title" data-testid="detail-title">
+          {rezervare.destinatie}
+        </h2>
+
+        <span className="hotel-stele">
+          {rezervare.stele || "⭐⭐⭐⭐"}
+        </span>
       </div>
 
       <hr className="divider" />
@@ -106,7 +146,9 @@ export default function RezervareDetaliuPage() {
 
         <div className={styles.box}>
           <span className={styles.label}>Durată</span>
-          <span className={styles.value}>🌙 {rezervare.nopti} nopți</span>
+          <span className={styles.value}>
+            🌙 {rezervare.nopti} nopți
+          </span>
         </div>
 
         <div className={styles.box}>

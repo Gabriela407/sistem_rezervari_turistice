@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Outlet, NavLink } from "react-router-dom";
 import styles from "./Layout.module.css";
@@ -14,32 +15,49 @@ export default function Layout() {
 
   return (
     <div className={`app-wrapper ${darkTheme ? "dark-theme" : ""}`}>
-      <div className="top-bar">
-        <button
-          type="button"
-          className="theme-toggle-btn"
-          onClick={() => setDarkTheme((prev) => !prev)}
-          data-testid="theme-toggle"
-        >
-          {darkTheme ? "☀️ Mod Luminos" : "🌙 Mod Întunecat"}
-        </button>
-      </div>
+      <header className={styles.siteHeader}>
+        <NavLink to="/rezervari" className={styles.brand}>
+          <span className={styles.brandIcon}>✈️</span>
+          <span>Planner Vacanțe</span>
+        </NavLink>
 
-      <header className="app-header">
-        <h1 className="main-title">✈️ Planner Vacanțe</h1>
-        <p className="subtitle">
-          Gestionează ușor destinațiile, bugetul și starea plăților
-        </p>
-
-        <nav className={styles.nav}>
+        <nav className={styles.nav} data-testid="nav">
           <NavLink
             to="/rezervari"
             className={({ isActive }) =>
               `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
             }
           >
-            📋 Rezervări
+            🌍 Destinații
           </NavLink>
+
+          <NavLink
+            to="/calendar"
+            className={({ isActive }) =>
+              `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
+            }
+          >
+            📅 Calendar
+          </NavLink>
+
+          <NavLink
+            to="/harta"
+            className={({ isActive }) =>
+              `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
+            }
+          >
+            🗺️ Hartă
+          </NavLink>
+
+          <NavLink
+            to="/wishlist"
+            className={({ isActive }) =>
+              `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
+            }
+          >
+            ❤️ Wishlist
+          </NavLink>
+
           <NavLink
             to="/despre"
             className={({ isActive }) =>
@@ -49,6 +67,15 @@ export default function Layout() {
             ℹ️ Despre
           </NavLink>
         </nav>
+
+        <button
+          type="button"
+          className={styles.themeButton}
+          onClick={() => setDarkTheme((prev) => !prev)}
+          data-testid="theme-toggle"
+        >
+          {darkTheme ? "☀️ Luminos" : "🌙 Întunecat"}
+        </button>
       </header>
 
       <main className={styles.mainContent}>
@@ -56,7 +83,10 @@ export default function Layout() {
       </main>
 
       <footer className="app-footer">
-        <p>© {new Date().getFullYear()} Planner Vacanțe • Aplicație React</p>
+        <p>
+          © {new Date().getFullYear()} Planner Vacanțe ·
+          Planifică-ți următoarea aventură ✨
+        </p>
       </footer>
     </div>
   );

@@ -1,16 +1,39 @@
+
 import { useState } from "react";
 import { OPTIUNI_MASA, OPTIUNI_STELE } from "../constants.js";
 import styles from "./RezervareForm.module.css";
 
-export default function RezervareForm({ onAdauga, seTrimite }) {
+function calculeazaDataIntoarcerii(dataPlecare, numarNopti) {
+  if (!dataPlecare || !numarNopti || Number(numarNopti) < 1) {
+    return "";
+  }
+
+  const [an, luna, zi] = dataPlecare.split("-").map(Number);
+  const data = new Date(an, luna - 1, zi);
+  data.setDate(data.getDate() + Number(numarNopti));
+
+  const anFinal = data.getFullYear();
+  const lunaFinala = String(data.getMonth() + 1).padStart(2, "0");
+  const ziFinala = String(data.getDate()).padStart(2, "0");
+
+  return `${anFinal}-${lunaFinala}-${ziFinala}`;
+}
+
+export default function RezervareForm({ onAdauga, saving }) {
   const [destinatie, setDestinatie] = useState("");
   const [stele, setStele] = useState("⭐⭐⭐⭐");
   const [tipMasa, setTipMasa] = useState("mic-dejun");
   const [pret, setPret] = useState("");
   const [nopti, setNopti] = useState(5);
+  const [dataPlecare, setDataPlecare] = useState("");
   const [platita, setPlatita] = useState(false);
   const [observatii, setObservatii] = useState("");
   const [eroare, setEroare] = useState("");
+
+  const dataIntoarcere = calculeazaDataIntoarcerii(
+    dataPlecare,
+    nopti
+  );
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -25,30 +48,40 @@ export default function RezervareForm({ onAdauga, seTrimite }) {
       return;
     }
 
-    if (!nopti || Number(nopti) < 1) {
-      setEroare("Numărul de nopți trebuie să fie cel puțin 1.");
+    if (!nopti || Number(nopti) < 1 || Number(nopti) > 60) {
+      setEroare("Numărul de nopți trebuie să fie între 1 și 60.");
+      return;
+    }
+
+    if (!dataPlecare) {
+      setEroare("Selectează data plecării.");
       return;
     }
 
     setEroare("");
 
-    await onAdauga({
+    const succes = await onAdauga({
       destinatie: destinatie.trim(),
       stele,
       tip_masa: tipMasa,
       pret: Number(pret),
       nopti: Number(nopti),
+      data_plecare: dataPlecare,
+      data_intoarcere: dataIntoarcere,
       platita,
       observatii: observatii.trim(),
     });
 
-    setDestinatie("");
-    setStele("⭐⭐⭐⭐");
-    setTipMasa("mic-dejun");
-    setPret("");
-    setNopti(5);
-    setPlatita(false);
-    setObservatii("");
+    if (succes) {
+      setDestinatie("");
+      setStele("⭐⭐⭐⭐");
+      setTipMasa("mic-dejun");
+      setPret("");
+      setNopti(5);
+      setDataPlecare("");
+      setPlatita(false);
+      setObservatii("");
+    }
   }
 
   return (
@@ -132,6 +165,28 @@ export default function RezervareForm({ onAdauga, seTrimite }) {
         </div>
 
         <div className="form-group">
+          <label htmlFor="dataPlecare">📅 Data plecării</label>
+          <input
+            id="dataPlecare"
+            type="date"
+            value={dataPlecare}
+            onChange={(e) => setDataPlecare(e.target.value)}
+            required
+          />
+        </div>
+
+        {dataIntoarcere && (
+          <div className="form-group">
+            <label>🏠 Data întoarcerii (calculată automat)</label>
+            <input
+              type="date"
+              value={dataIntoarcere}
+              readOnly
+            />
+          </div>
+        )}
+
+        <div className="form-group">
           <label htmlFor="observatii">Observații (opțional)</label>
           <textarea
             id="observatii"
@@ -153,15 +208,17 @@ export default function RezervareForm({ onAdauga, seTrimite }) {
           <label htmlFor="platita">Rezervare deja plătită</label>
         </div>
 
-        {eroare && <p className={styles.eroareValidare}>{eroare}</p>}
+        {eroare && (
+          <p className={styles.eroareValidare}>{eroare}</p>
+        )}
 
         <button
           type="submit"
           className="btn-submit"
-          disabled={seTrimite}
+          disabled={saving}
           data-testid="submit-btn"
         >
-          {seTrimite ? "Se adaugă..." : "Adaugă Rezervarea"}
+          {saving ? "Se adaugă..." : "Adaugă Rezervarea"}
         </button>
       </form>
     </section>

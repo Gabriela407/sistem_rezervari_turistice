@@ -625,3 +625,112 @@ select:focus-visible {
   padding: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+
+/* =========================================
+   NOUL DESIGN - PLANNER VACANTE
+========================================= */
+
+/* Bara de navigare ocupă toată lățimea */
+.app-wrapper {
+  padding: 0 0 35px;
+  align-items: stretch;
+}
+
+/* Conținutul principal */
+.main-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.85fr);
+  gap: 25px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* Panourile */
+.card-panel {
+  border-radius: 22px;
+  padding: 24px;
+}
+
+/* Formularul din dreapta */
+.panel-form {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+/* Lista din stânga */
+.panel-list {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Lista de destinații */
+.rezervari-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Cardurile cu fotografii */
+.rezervare-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 18px;
+}
+
+/* Conținutul cardului */
+.rezervare-detalii {
+  padding: 15px;
+  width: 100%;
+}
+
+/* Acțiunile cardului */
+.rezervare-actiuni {
+  padding: 0 15px 15px;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+/* Titlul destinației */
+.destinatie-header {
+  justify-content: space-between;
+}
+
+/* Subsol */
+.app-footer {
+  margin-top: 35px;
+}
+
+/* Adaptare tabletă */
+@media (max-width: 1000px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    max-width: 750px;
+    padding: 0 18px;
+  }
+
+  .panel-form {
+    max-width: none;
+  }
+}
+
+/* Adaptare telefon */
+@media (max-width: 600px) {
+  .rezervari-list {
+    grid-template-columns: 1fr;
+  }
+
+  .main-layout {
+    padding: 0 12px;
+  }
+}

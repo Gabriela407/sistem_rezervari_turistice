@@ -1,0 +1,24 @@
+
+.panel {
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.icon {
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 8px;
+}
+
+.description {
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+}
+
+.link {
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 22px;
+}

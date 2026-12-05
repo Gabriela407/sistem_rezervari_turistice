@@ -6,6 +6,9 @@ import RezervariPage from "./pages/RezervariPage.jsx";
 import RezervareDetaliuPage from "./pages/RezervareDetaliuPage.jsx";
 import DesprePage from "./pages/DesprePage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
+import CalendarPage from "./pages/CalendarPage.jsx";
+import HartaPage from "./pages/HartaPage.jsx";
+import WishlistPage from "./pages/WishlistPage.jsx";
 
 export default function App() {
   return (
@@ -19,6 +22,21 @@ export default function App() {
         <Route
           path="/rezervari"
           element={<RezervariPage />}
+        />
+
+        <Route
+          path="/calendar"
+          element={<CalendarPage />}
+        />
+
+        <Route
+          path="/harta"
+          element={<HartaPage />}
+        />
+
+        <Route
+          path="/wishlist"
+          element={<WishlistPage />}
         />
 
         <Route

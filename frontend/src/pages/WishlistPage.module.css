@@ -1,0 +1,194 @@
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.heading h1 {
+  color: var(--text-main);
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+.heading p {
+  color: var(--text-secondary);
+}
+
+.counter {
+  background: #f5e8f1;
+  color: #9b477c;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.formPanel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 5px 20px rgba(60, 40, 90, 0.06);
+}
+
+.formPanel h2,
+.listSection h2 {
+  color: var(--text-main);
+  margin-bottom: 18px;
+  font-size: 1.25rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.formGroup label {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.formGroup input,
+.formGroup textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font: inherit;
+}
+
+.formGroup textarea {
+  resize: vertical;
+}
+
+.addButton {
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  background: #9061b5;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.addButton:hover {
+  background: #784b9b;
+}
+
+.addButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 12px;
+}
+
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 5px 18px rgba(60, 40, 90, 0.06);
+}
+
+.cardIcon {
+  font-size: 1.8rem;
+}
+
+.cardContent h3 {
+  color: var(--text-main);
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.city {
+  color: #9061b5;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.description {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.deleteButton {
+  align-self: flex-start;
+  margin-top: auto;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: #fce8e8;
+  color: #c24141;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deleteButton:hover {
+  background: #f8d5d5;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 20px;
+  border: 1px dashed var(--border-color);
+  border-radius: 16px;
+  color: var(--text-secondary);
+}
+
+.empty span {
+  font-size: 2.5rem;
+}
+
+.empty h3 {
+  color: var(--text-main);
+  margin: 12px 0 8px;
+}
+
+.message {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+  .heading h1 {
+    font-size: 1.45rem;
+  }
+
+  .formPanel {
+    padding: 17px;
+  }
+
+  .addButton {
+    width: 100%;
+  }
+}

@@ -17,9 +17,15 @@ async function request(path, options = {}) {
     try {
       const data = await response.json();
 
-      if (data.message) {
-        message = data.message;
-      }
+      if (data.error) {
+  message = data.error;
+
+  if (Array.isArray(data.details)) {
+    message += " " + data.details.join(" ");
+  }
+} else if (data.message) {
+  message = data.message;
+}
     } catch {
       // Păstrăm mesajul implicit.
     }
@@ -63,3 +69,21 @@ export function deleteRezervare(id) {
     method: "DELETE",
   });
 }
+
+export function fetchWishlist() {
+  return request("/wishlist");
+}
+
+export function createWishlistItem(item) {
+  return request("/wishlist", {
+    method: "POST",
+    body: JSON.stringify(item),
+  });
+}
+
+export function deleteWishlistItem(id) {
+  return request(`/wishlist/${id}`, {
+    method: "DELETE",
+  });
+}
+

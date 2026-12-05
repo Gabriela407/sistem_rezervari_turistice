@@ -1,36 +1,132 @@
+
+.siteHeader {
+  width: 100%;
+  min-height: 76px;
+  padding: 14px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 20px rgba(60, 40, 90, 0.09);
+  position: relative;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #704b9b;
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.brandIcon {
+  font-size: 1.8rem;
+}
+
 .nav {
   display: flex;
-  gap: 10px;
+  align-items: center;
   justify-content: center;
-  margin-top: 8px;
+  gap: 10px;
 }
 
 .navLink {
-  color: #ffffff;
+  color: #655574;
   text-decoration: none;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 17px;
+  border-radius: 22px;
+  font-size: 0.95rem;
+  font-weight: 650;
   transition: all 0.2s ease;
 }
 
 .navLink:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: #f0e5f7;
+  color: #994da7;
 }
 
 .navLinkActive {
-  background: #ffffff;
-  color: #a445b2;
-  border-color: #ffffff;
+  background: linear-gradient(120deg, #a66ac0, #7774cb);
+  color: white;
+  box-shadow: 0 4px 12px rgba(137, 91, 174, 0.22);
+}
+
+.navLinkActive:hover {
+  color: white;
+}
+
+.themeButton {
+  border: 1px solid #e3d5ed;
+  border-radius: 22px;
+  padding: 10px 16px;
+  background: #f6effa;
+  color: #704b9b;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.themeButton:hover {
+  background: #eadcf3;
+  transform: translateY(-1px);
 }
 
 .mainContent {
   width: 100%;
-  max-width: 1050px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 30px 28px;
+}
+
+@media (max-width: 700px) {
+  .siteHeader {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+  }
+
+  .mainContent {
+    padding: 20px 14px;
+  }
+}
+
+:global(html[data-theme="dark"]) .siteHeader {
+  background: rgba(31, 41, 55, 0.94);
+  border-bottom-color: #374151;
+}
+
+:global(html[data-theme="dark"]) .brand {
+  color: #e9c8f5;
+}
+
+:global(html[data-theme="dark"]) .navLink {
+  color: #e5d9ef;
+}
+
+:global(html[data-theme="dark"]) .navLinkActive {
+  color: #ffffff;
+}
+
+:global(html[data-theme="dark"]) .themeButton {
+  background: #374151;
+  color: #f3d9ff;
+  border-color: #596477;
 }

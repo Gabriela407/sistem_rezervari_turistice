@@ -1,3 +1,4 @@
+
 {
   "rezervari": [
     {
@@ -7,7 +8,9 @@
       "tip_masa": "demipensiune",
       "pret": 1800,
       "nopti": 5,
-      "stele": "⭐⭐⭐⭐⭐"
+      "stele": "⭐⭐⭐⭐⭐",
+      "data_plecare": "2027-02-03",
+      "data_intoarcere": "2027-02-08"
     },
     {
       "id": 3,
@@ -16,7 +19,9 @@
       "tip_masa": "all-inclusive",
       "pret": 950,
       "nopti": 3,
-      "stele": "⭐⭐⭐⭐"
+      "stele": "⭐⭐⭐⭐",
+      "data_plecare": "2026-12-13",
+      "data_intoarcere": "2026-12-16"
     },
     {
       "id": 4,
@@ -25,7 +30,9 @@
       "tip_masa": "mic-dejun",
       "pret": 2200,
       "nopti": 6,
-      "stele": "⭐⭐⭐⭐⭐"
+      "stele": "⭐⭐⭐⭐⭐",
+      "data_plecare": "2027-02-21",
+      "data_intoarcere": "2027-02-27"
     },
     {
       "id": 5,
@@ -34,7 +41,9 @@
       "tip_masa": "demipensiune",
       "pret": 1500,
       "nopti": 4,
-      "stele": "⭐⭐⭐⭐⭐"
+      "stele": "⭐⭐⭐⭐⭐",
+      "data_plecare": "2027-01-18",
+      "data_intoarcere": "2027-01-22"
     }
   ]
 }
